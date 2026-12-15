@@ -1,5 +1,3 @@
-# mvp-analise-uber
-Base anonimizada e análise exploratória de dados (EDA) de corridas da Uber (R$/km e R$/h) — MVP de Data Analytics (PUC-Rio).
 # Análise Exploratória da Rentabilidade de Corridas da Uber (R$/km e R$/h)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
