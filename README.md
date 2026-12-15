@@ -11,33 +11,32 @@ Projeto desenvolvido como **Minimum Viable Product (MVP)** da disciplina de **An
 
 ---
 
-## 📌 Descrição e Objetivo
+## 📌 Contexto e Objetivo
 
-O objetivo deste projeto é investigar quais fatores operacionais mais impactam a rentabilidade real de um motorista parceiro da Uber, comparando duas métricas complementares: **ganho por quilômetro (`R$/km`)** e **ganho por hora (`R$/h`)**.
+Este projeto analisa o histórico real de corridas como motorista parceiro na plataforma **Uber**, atuando principalmente no **Grande Rio** (com viagens eventuais até **Petrópolis**, na Região Serrana), entre **01/12/2023 e 05/12/2026** (rotina concentrada das **06h às 21h**).
 
-A análise busca responder como distância percorrida, faixa horária, dia da semana e modalidade de serviço influenciam o retorno financeiro líquido por corrida.
+O objetivo é identificar em quais faixas de distância, horários, categorias de serviço e dias da semana há maior rentabilidade por **quilômetro rodado (`R$/km`)** e por **hora em viagem com passageiro (`R$/h`)** para orientar decisões operacionais no dia a dia. Por se tratar de uma análise exploratória descritiva, não são utilizados modelos preditivos ou de aprendizado de máquina nesta etapa.
 
 ---
 
-## 🎯 Hipóteses Investigadas
+## 🎯 Perguntas e Hipóteses Investigadas
 
-O estudo exploratório avalia quatro hipóteses principais:
-
-* **H1 (Distância da corrida):** Corridas mais curtas apresentam maior retorno proporcional por quilômetro (`R$/km`), enquanto corridas mais longas oferecem maior ganho bruto, mas menor eficiência por distância.
-* **H2 (Horários de pico):** Os períodos de maior demanda urbana elevam o ganho por quilômetro (`R$/km`), mas o trânsito intenso pode limitar o ganho por hora (`R$/h`).
-* **H3 (Fins de semana vs. dias úteis):** As corridas realizadas nos fins de semana apresentam comportamento distinto de rentabilidade (`R$/km` e `R$/h`) em comparação aos dias úteis.
-* **H4 (Categorias de serviço):** Modalidades diferenciadas (`Prioridade` e `Uber Green`) geram retorno superior ao `uberX` tradicional.
+* **H1 (`R$/km` — Distância no UberX):** Corridas curtas no UberX (até 3 km) pagam mais por quilômetro rodado (`R$/km`) do que corridas longas (acima de 10 km)?
+* **H2 (`R$/h` — Horários de pico):** Corridas nos horários de pico (06h às 10h e 17h às 20h) durante os dias de semana (segunda a sexta-feira) geram um ganho maior por hora em viagem com passageiro (`R$/h`) do que no meio do dia (10h às 17h)?
+* **H3 (`R$/km` — Categorias de serviço):** As categorias **Prioridade** e **Uber Green** pagam mais por quilômetro rodado (`R$/km`) do que o **UberX** normal?
+* **H4 (`R$/h` — Fins de semana):** Nos fins de semana (sábado e domingo), as corridas rendem mais por hora em viagem com passageiro (`R$/h`) do que nos dias de semana?
 
 ---
 
 ## 📊 Informações sobre o Dataset
 
 * **Arquivo disponibilizado:** `uber_corridas_anonimizado.csv`
-* **Proveniência:** Extração oficial do Portal de Privacidade da Uber (`driver_lifetime_trips-0.csv`).
-* **Anonimização e recorte:** A base original possuía **75 colunas** com metadados internos e registros pessoais. Para garantir privacidade e foco analítico, foram mantidas apenas **12 variáveis** essenciais (identificador da viagem, categoria, status, datas/horários de início e fim, distância, duração e valores financeiros).
+* **Proveniência:** Extração oficial do Portal de Privacidade da Uber (`driver_lifetime_trips-0.csv`), onde cada linha representa uma solicitação recebida no aplicativo (concluída, cancelada ou expirada).
+* **Anonimização e recorte:** A extração original possuía **75 colunas** com metadados internos da plataforma e registros pessoais. Para garantir privacidade e foco analítico, foram mantidas apenas **12 variáveis** essenciais (identificador da corrida, categoria, status, datas/horários de início e fim, distância, duração e valores financeiros).
 * **Volume de dados:**
-  * **Base carregada (`df`):** 7.956 registros e 12 colunas.
-  * **Base tratada (`df_limpo`):** 6.488 corridas válidas e 18 colunas (após remoção de 467 duplicidades, viagens canceladas/não concluídas, registros com valores ausentes ou inconsistentes e criação das métricas derivadas `R$/km` e `R$/h`).
+  * **Base carregada (`df`):** 7.956 solicitações e 12 colunas.
+  * **Base tratada (`df_limpo`):** 6.488 corridas concluídas e 18 colunas (após remoção de 467 duplicidades, viagens canceladas ou expiradas, registros com valores ausentes ou inconsistentes e criação das métricas derivadas `R$/km` e `R$/h`).
+* **Escopo e limitações:** O cálculo de `R$/h` considera exclusivamente o tempo com passageiro dentro do veículo (do embarque ao desembarque), não contemplando tempo ocioso aguardando chamadas, deslocamento até o embarque, gastos com combustível/manutenção ou variáveis climáticas. Os resultados refletem a rotina individual do motorista na região analisada.
 
 ---
 
@@ -47,3 +46,4 @@ O estudo exploratório avalia quatro hipóteses principais:
 mvp-analise-uber/
 ├── README.md                        # Documentação geral do projeto e guia de reprodução
 └── uber_corridas_anonimizado.csv    # Base de dados anonimizada (7.956 linhas x 12 colunas)
+
