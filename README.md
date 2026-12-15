@@ -48,15 +48,6 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 
 ---
 
-## 🔍 Principais Achados
-
-* **Distância no UberX (H1):** Comparação da distribuição de `R$/km` entre viagens curtas (até 3 km), médias (3 km a 10 km) e longas (acima de 10 km).
-* **Horários de pico vs. meio do dia (H2):** Avaliação do impacto dos horários de maior demanda (06h–10h e 17h–20h) e do trânsito sobre o rendimento horário em viagem (`R$/h`) em dias úteis.
-* **Categorias de serviço (H3):** Contraste da remuneração por distância (`R$/km`) das modalidades **Prioridade** e **Uber Green** frente ao **UberX**, considerando também a regra operacional de ausência de revisão de tarifa por atraso nessas categorias diferenciadas.
-* **Sazonalidade semanal (H4):** Comparativo do ganho por hora em viagem (`R$/h`) entre fins de semana (sábado e domingo) e dias úteis (segunda a sexta).
-
----
-
 ## ⚙️ Como Reproduzir a Análise
 
 O notebook foi estruturado para execução reprodutível sem dependência de arquivos locais:
