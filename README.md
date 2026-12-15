@@ -40,8 +40,27 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 
 ## 🗂️ Organização do Repositório
 
-```text
-mvp-analise-uber/
-├── README.md                        # Documentação geral do projeto e guia de reprodução
-└── uber_corridas_anonimizado.csv    # Base de dados anonimizada (7.956 linhas x 12 colunas)
+    mvp-analise-uber/
+    ├── README.md                        # Documentação geral do projeto e guia de reprodução
+    └── uber_corridas_anonimizado.csv    # Base de dados anonimizada (7.956 linhas x 12 colunas)
 
+> **Notebook da análise:** O código completo, os diagnósticos de limpeza e as visualizações (Figuras 1 a 6) estão disponíveis no Google Colab: [Acesse o notebook no Google Colab](https://colab.research.google.com/drive/1kfvuU9Q-BdypxspKo7tdqfAYrRC9sSC7?usp=sharing).
+
+---
+
+## 🔍 Principais Achados
+
+* **Distância no UberX (H1):** Comparação da distribuição de `R$/km` entre viagens curtas (até 3 km), médias (3 km a 10 km) e longas (acima de 10 km).
+* **Horários de pico vs. meio do dia (H2):** Avaliação do impacto dos horários de maior demanda (06h–10h e 17h–20h) e do trânsito sobre o rendimento horário em viagem (`R$/h`) em dias úteis.
+* **Categorias de serviço (H3):** Contraste da remuneração por distância (`R$/km`) das modalidades **Prioridade** e **Uber Green** frente ao **UberX**, considerando também a regra operacional de ausência de revisão de tarifa por atraso nessas categorias diferenciadas.
+* **Sazonalidade semanal (H4):** Comparativo do ganho por hora em viagem (`R$/h`) entre fins de semana (sábado e domingo) e dias úteis (segunda a sexta).
+
+---
+
+## ⚙️ Como Reproduzir a Análise
+
+O notebook foi estruturado para execução reprodutível sem dependência de arquivos locais:
+
+1. Abra o notebook pelo link do **Google Colab** (conectado a uma conta Google).
+2. No menu superior, clique em **Ambiente de execução → Reiniciar sessão e executar tudo**.
+3. O código carregará automaticamente o arquivo `uber_corridas_anonimizado.csv` diretamente deste repositório via `pd.read_csv()`, executando todas as etapas de limpeza, cálculo das métricas e geração dos gráficos em `pandas` e `matplotlib`.
