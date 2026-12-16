@@ -20,7 +20,7 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 ## 🎯 Perguntas e Hipóteses Investigadas
 
 * **H1 (`R$/km` — Distância no UberX):** Corridas curtas no UberX (até 3 km) pagam mais por quilômetro rodado (`R$/km`) do que corridas longas (acima de 10 km)?
-* **H2 (`R$/h` — Horários de pico):** Corridas nos horários de pico (06h às 10h e 17h às 20h) durante os dias de semana (segunda a sexta-feira) geram um ganho maior por hora em viagem com passageiro (`R$/h`) do que no meio do dia (10h às 17h)?
+* **H2 (`R$/h` — Horários de pico):** Corridas no UberX nos horários de pico (06h às 10h e 17h às 20h) durante os dias de semana (segunda a sexta-feira) geram um ganho maior por hora em viagem com passageiro (`R$/h`) do que no meio do dia (10h às 17h)?
 * **H3 (`R$/km` — Categorias de serviço):** As categorias **Prioridade** e **Uber Green** pagam mais por quilômetro rodado (`R$/km`) do que o **UberX** normal?
 * **H4 (`R$/h` — Fins de semana):** Nos fins de semana (sábado e domingo), as corridas rendem mais por hora em viagem com passageiro (`R$/h`) do que nos dias de semana?
 
