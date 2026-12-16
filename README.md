@@ -30,10 +30,10 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 
 * **Arquivo disponibilizado:** `uber_corridas_anonimizado.csv`
 * **Proveniência:** Extração oficial do Portal de Privacidade da Uber (`driver_lifetime_trips-0.csv`), onde cada linha representa uma solicitação recebida no aplicativo (concluída, cancelada ou expirada).
-* **Anonimização e recorte:** A extração original possuía **75 colunas** com metadados internos da plataforma e registros pessoais. Para garantir privacidade e foco analítico, foram mantidas apenas **12 variáveis** essenciais (identificador da corrida, categoria, status, datas/horários de início e fim, distância, duração e valores financeiros).
+* **Anonimização e recorte:** A extração original possuía **75 colunas** com metadados internos da plataforma e registros pessoais. Para garantir privacidade e foco analítico, foram mantidas apenas **12 variáveis** essenciais (identificador da corrida, categoria, status, indicadores booleanos, data/horário da solicitação, distância, duração e valores financeiros).
 * **Volume de dados:**
   * **Base carregada (`df`):** 7.956 solicitações e 12 colunas.
-  * **Base tratada (`df_limpo`):** 6.488 corridas concluídas e 18 colunas (após remoção de 467 duplicidades, viagens canceladas ou expiradas, registros com valores ausentes ou inconsistentes e criação das métricas derivadas `R$/km` e `R$/h`).
+  * **Base tratada (`df_limpo`):** 6.488 corridas concluídas válidas e 18 colunas (após remoção de 467 duplicidades, viagens não concluídas ou zeradas e criação das métricas derivadas `R$/km` e `R$/h`).
 * **Escopo e limitações:** O cálculo de `R$/h` considera exclusivamente o tempo com passageiro dentro do veículo (do embarque ao desembarque), não contemplando tempo ocioso aguardando chamadas, deslocamento até o embarque, gastos com combustível/manutenção ou variáveis climáticas. Os resultados refletem a rotina individual do motorista na região analisada.
 
 ---
@@ -42,9 +42,10 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 
     mvp-analise-uber/
     ├── README.md                        # Documentação geral do projeto e guia de reprodução
+    ├── mvp_analise_uber.ipynb           # Notebook completo com análises, pré-processamento e gráficos (Figuras 1 a 6)
     └── uber_corridas_anonimizado.csv    # Base de dados anonimizada (7.956 linhas x 12 colunas)
 
-> **Notebook da análise:** O código completo, os diagnósticos de limpeza e as visualizações (Figuras 1 a 6) estão disponíveis no Google Colab: [Acesse o notebook no Google Colab](https://colab.research.google.com/drive/1kfvuU9Q-BdypxspKo7tdqfAYrRC9sSC7?usp=sharing).
+> **Notebook da análise:** O código completo, os diagnósticos de limpeza e as visualizações podem ser consultados diretamente no arquivo [`mvp_analise_uber.ipynb`](./mvp_analise_uber.ipynb) neste repositório ou executados no Google Colab: [Acesse o notebook no Google Colab](https://colab.research.google.com/drive/1kfvuU9Q-BdypxspKo7tdqfAYrRC9sSC7?usp=sharing).
 
 ---
 
@@ -52,6 +53,6 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 
 O notebook foi estruturado para execução reprodutível sem dependência de arquivos locais:
 
-1. Abra o notebook pelo link do **Google Colab** (conectado a uma conta Google).
-2. No menu superior, clique em **Ambiente de execução → Reiniciar sessão e executar tudo**.
+1. Abra o notebook pelo link do **Google Colab** (conectado a uma conta Google) ou baixe o arquivo `mvp_analise_uber.ipynb` deste repositório.
+2. No menu superior do Colab, clique em **Ambiente de execução → Reiniciar sessão e executar tudo**.
 3. O código carregará automaticamente o arquivo `uber_corridas_anonimizado.csv` diretamente deste repositório via `pd.read_csv()`, executando todas as etapas de limpeza, cálculo das métricas e geração dos gráficos em `pandas` e `matplotlib`.
