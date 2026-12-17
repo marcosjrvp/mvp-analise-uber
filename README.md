@@ -1,4 +1,4 @@
-# Análise Exploratória da Rentabilidade de Corridas da Uber (R$/km e R$/h)
+# Análise Exploratória de Rentabilidade de Corridas na Uber (Grande Rio)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-An%C3%A1lise%20de%20Dados-150458?logo=pandas&logoColor=white)
@@ -33,7 +33,7 @@ O objetivo é identificar em quais faixas de distância, horários, categorias d
 * **Anonimização e recorte:** A extração original possuía **75 colunas** com metadados internos da plataforma e registros pessoais. Para garantir privacidade e foco analítico, foram mantidas apenas **12 variáveis** essenciais (identificador da corrida, categoria, status, indicadores booleanos, data/horário da solicitação, distância, duração e valores financeiros).
 * **Volume de dados:**
   * **Base carregada (`df`):** 7.956 solicitações e 12 colunas.
-  * **Base tratada (`df_limpo`):** 6.488 corridas concluídas válidas e 18 colunas (após remoção de 467 duplicidades, viagens não concluídas ou zeradas e criação das métricas derivadas `R$/km` e `R$/h`).
+  * **Base tratada (`df_limpo`):** 6.488 corridas concluídas válidas e 18 colunas (após remoção de 467 duplicidades, filtragem de viagens não concluídas, sem valor ou zeradas e criação das 6 variáveis derivadas de tempo, distância e rentabilidade `R$/km` e `R$/h`).
 * **Escopo e limitações:** O cálculo de `R$/h` considera exclusivamente o tempo com passageiro dentro do veículo (do embarque ao desembarque), não contemplando tempo ocioso aguardando chamadas, deslocamento até o embarque, gastos com combustível/manutenção ou variáveis climáticas. Os resultados refletem a rotina individual do motorista na região analisada.
 
 ---
